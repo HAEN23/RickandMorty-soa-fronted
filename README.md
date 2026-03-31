@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛸 Rick and Morty SOA - Frontend Client
 
-## Getting Started
+Este repositorio contiene la aplicación cliente (Frontend) del proyecto de Arquitectura Orientada a Servicios (SOA). Su función es proporcionar una interfaz de usuario interactiva y responsiva para visualizar el catálogo de personajes, consumiendo los datos a través del API Gateway del sistema.
 
-First, run the development server:
+## Características Principales
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* **Interfaz de Usuario Reactiva:** Construida con componentes modulares de React (`CharacterCard`, `Spinner`, `ErrorAlert`) para gestionar la visualización de datos, estados de carga y manejo de errores.
+* **Consumo de Servicios:** Integración limpia con el backend/gateway a través de una capa de servicios HTTP aislada (`src/services/api.ts`).
+* **Tipado Seguro:** Implementación estricta de TypeScript con interfaces personalizadas (`src/interfaces/character.ts`) para garantizar que la estructura de los personajes coincida con la respuesta de la API.
+* **Renderizado Moderno:** Aprovecha el poder de Next.js y su App Router para una navegación y renderizado eficientes.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+##  Stack Tecnológico
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* **Framework Web:** [Next.js](https://nextjs.org/) (Usando App Router)
+* **Librería UI:** React
+* **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
+* **Estilos:** CSS (Globales integrados en `globals.css`) y configuraciones de PostCSS.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+##  Estructura del Código Source (`src/`)
 
-## Learn More
+El proyecto sigue una organización clara y orientada a componentes:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+├── src/
+│   ├── app/                 # Vistas principales y layout (App Router de Next.js)
+│   ├── components/          # Componentes reutilizables de UI (Tarjetas, Spinners, Alertas)
+│   ├── interfaces/          # Definición de tipos de TypeScript (Modelos de datos)
+│   └── services/            # Lógica de conexión y peticiones HTTP hacia el API Gateway
